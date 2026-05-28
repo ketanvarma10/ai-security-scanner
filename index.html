@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Security Scanner</title>
+
+  <style>
+    body {
+      background: #0f172a;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      padding: 20px;
+    }
+
+    textarea {
+      width: 80%;
+      height: 200px;
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    button {
+      padding: 12px 20px;
+      background: red;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🔐 AI Security Scanner</h1>
+
+<textarea id="code"></textarea><br>
+
+<button onclick="scan()">Scan</button>
+
+<div id="result"></div>
+
+<script>
+async function scan() {
+
+  let code = document.getElementById("code").value;
+
+  let res = await fetch("http://localhost:5000/scan", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ code: code })
+  });
+
+  let data = await res.json();
+
+  let output = "";
+
+  data.forEach(function(i) {
+    output += "<p>" + i.type + " - " + i.level + "</p>";
+  });
+
+  document.getElementById("result").innerHTML = output;
+}
+</script>
+
+</body>
+</html>
